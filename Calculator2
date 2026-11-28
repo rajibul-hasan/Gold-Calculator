@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLD CARAT CALCULATOR</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #17120c, #382817, #17120c);
+  color: white;
+}
+
+.container {
+  width: 100%;
+  max-width: 450px;
+  margin: 12px auto;
+  padding: 20px 16px;
+  background: linear-gradient(145deg, #302419, #211910);
+  border: 1px solid #92702f;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px #0008;
+}
+
+h2 {
+  text-align: center;
+  color: #f3cc72;
+  font-size: 22px;
+  margin: 0 0 20px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #c2aa7d;
+  font-size: 12px;
+  margin-top: -12px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  color: #e8ce94;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.price-box {
+  background: #49351e;
+  border: 1px solid #94702e;
+  border-radius: 13px;
+  padding: 12px;
+  margin-bottom: 17px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #e8ce94;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 7px;
+  border: 1px solid #725a36;
+  border-radius: 9px;
+  background: #f8f1e3;
+  color: #302313;
+  font-size: 17px;
+  text-align: center;
+  outline: none;
+}
+
+input:focus {
+  border: 2px solid #e6b94f;
+}
+
+.price-box input {
+  text-align: left;
+  padding-left: 13px;
+}
+
+.carat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 19px;
+}
+
+.carat-card {
+  text-align: center;
+  background: #49351e;
+  border: 1px solid #8e6d36;
+  padding: 11px 4px;
+  border-radius: 11px;
+}
+
+.carat-card strong {
+  display: block;
+  color: #f3cc72;
+  font-size: 17px;
+  margin-bottom: 7px;
+}
+
+.carat-price {
+  color: #fff0c9;
+  font-size: 13px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.carat-select {
+  margin-bottom: 18px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 9px;
+  border: 1px solid #b38a3d;
+  background: #f8f1e3;
+  color: #302313;
+  font-size: 16px;
+  font-weight: bold;
+  outline: none;
+}
+
+.weight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weight-grid label {
+  text-align: center;
+  font-size: 12px;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 16px 12px;
+  text-align: center;
+  background: linear-gradient(135deg, #f9edcf, #e9d5a5);
+  color: #49351d;
+  border-radius: 14px;
+}
+
+.result p {
+  margin: 4px 0 8px;
+  font-size: 13px;
+  color: #80632e;
+}
+
+.weight {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #c9b17e;
+  margin: 13px 0;
+}
+
+.total {
+  color: #896016;
+  font-size: 27px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.selected-price {
+  font-size: 12px;
+  color: #80632e;
+  margin-top: 8px;
+}
+
+button {
+  width: 100%;
+  margin-top: 17px;
+  padding: 13px;
+  border: 1px solid #e9c46f;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e7bd5e, #a77922);
+  color: #261a0d;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.note {
+  text-align: center;
+  color: #c2aa7d;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 15px;
+}
+
+@media (max-width: 350px) {
+  .container {
+    padding: 16px 11px;
+  }
+
+  .weight-grid {
+    gap: 5px;
+  }
+
+  input {
+    font-size: 14px;
+    padding: 10px 3px;
+  }
+
+  .weight-grid label {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>GOLD CARAT CALCULATOR</h2>
+<div class="subtitle">GOLD PRICE CALCULATOR</div>
+
+<div class="price-box">
+  <label>২৪ ক্যারেট পাকা সোনার ১ ভরির দাম (টাকা)</label>
+  <input
+    type="number"
+    id="goldPrice"
+    placeholder="২৪ ক্যারেটের দাম লিখুন"
+    min="0"
+    step="any"
+    oninput="calculate()"
+  >
+</div>
+
+<div class="section-title">ক্যারেট অনুযায়ী ১ ভরির দাম</div>
+
+<div class="carat-grid">
+
+  <div class="carat-card">
+    <strong>১৮K</strong>
+    <div class="carat-price" id="price18">৳ 0</div>
+  </div>
+
+  <div class="carat-card">
+    <strong>২১K</strong>
+    <div class="carat-price" id="price21">৳ 0</div>
+  </div>
+
+  <div class="carat-card">
+    <strong>২২K</strong>
+    <div class="carat-price" id="price22">৳ 0</div>
+  </div>
+
+</div>
+
+<div class="carat-select">
+  <label>যে ক্যারেটের সোনার দাম হিসাব করবেন</label>
+  <select id="carat" onchange="calculate()">
+    <option value="18">১৮ ক্যারেট</option>
+    <option value="21">২১ ক্যারেট</option>
+    <option value="22" selected>২২ ক্যারেট</option>
+  </select>
+</div>
+
+<div class="section-title">সোনার ওজন</div>
+
+<div class="weight-grid">
+
+  <div>
+    <label>ভরি</label>
+    <input type="number" id="bhori"
+    value="0" min="0" step="any"
+    oninput="calculate()">
+  </div>
+
+  <div>
+    <label>আনা</label>
+    <input type="number" id="ana"
+    value="0" min="0" step="any"
+    oninput="calculate()">
+  </div>
+
+  <div>
+    <label>রতি</label>
+    <input type="number" id="roti"
+    value="0" min="0" step="any"
+    oninput="calculate()">
+  </div>
+
+  <div>
+    <label>পয়েন্ট</label>
+    <input type="number" id="point"
+    value="0" min="0" step="any"
+    oninput="calculate()">
+  </div>
+
+</div>
+
+<div class="result">
+
+  <p>মোট ওজন</p>
+  <div class="weight" id="totalWeight">0 ভরি</div>
+
+  <hr>
+
+  <p>সর্বমোট মূল্য</p>
+  <div class="total" id="totalPrice">৳ 0</div>
+
+  <div class="selected-price" id="selectedPrice">
+    ২২ ক্যারেট
+  </div>
+
+</div>
+
+<button onclick="resetCalculator()">
+  ↻ হিসাব রিসেট করুন
+</button>
+
+<div class="note">
+  ১ ভরি = ১৬ আনা |
+  ১ আনা = ৬ রতি |
+  ১ রতি = ১০ পয়েন্ট
+  <br>
+  ২৪ ক্যারেট = ১০০% বিশুদ্ধতার ভিত্তি
+</div>
+
+</div>
+
+<script>
+
+function money(value) {
+  return "৳ " + value.toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
+}
+
+function calculate() {
+
+  const priceInput =
+    document.getElementById("goldPrice").value;
+
+  const price = Number(priceInput);
+
+  const bhori = Number(document.getElementById("bhori").value);
+  const ana = Number(document.getElementById("ana").value);
+  const roti = Number(document.getElementById("roti").value);
+  const point = Number(document.getElementById("point").value);
+
+  const invalidWeight = [
+    bhori, ana, roti, point
+  ].some(x => !Number.isFinite(x) || x < 0);
+
+  if (invalidWeight ||
+      (priceInput !== "" &&
+      (!Number.isFinite(price) || price < 0))) {
+
+    document.getElementById("totalWeight").innerText =
+      "সঠিক তথ্য দিন";
+
+    document.getElementById("totalPrice").innerText = "—";
+    return;
+  }
+
+  // ২৪ ক্যারেটের অনুপাতে দাম
+
+  const price18 = price * (18 / 24);
+  const price21 = price * (21 / 24);
+  const price22 = price * (22 / 24);
+
+  document.getElementById("price18").innerText =
+    priceInput === "" ? "৳ 0" : money(price18);
+
+  document.getElementById("price21").innerText =
+    priceInput === "" ? "৳ 0" : money(price21);
+
+  document.getElementById("price22").innerText =
+    priceInput === "" ? "৳ 0" : money(price22);
+
+  const totalPoints =
+    bhori * 960 +
+    ana * 60 +
+    roti * 10 +
+    point;
+
+  const totalBhori = totalPoints / 960;
+
+  document.getElementById("totalWeight").innerText =
+    totalBhori.toFixed(5) + " ভরি";
+
+  if (priceInput.trim() === "" || price <= 0) {
+    document.getElementById("totalPrice").innerText =
+      "দাম লিখুন";
+    return;
+  }
+
+  const carat = Number(
+    document.getElementById("carat").value
+  );
+
+  const selectedPrice = price * (carat / 24);
+
+  const totalPrice = totalBhori * selectedPrice;
+
+  document.getElementById("totalPrice").innerText =
+    money(totalPrice);
+
+  document.getElementById("selectedPrice").innerText =
+    carat + " ক্যারেট | প্রতি ভরি " +
+    money(selectedPrice);
+}
+
+function resetCalculator() {
+
+  document.getElementById("goldPrice").value = "";
+
+  document.getElementById("bhori").value = 0;
+  document.getElementById("ana").value = 0;
+  document.getElementById("roti").value = 0;
+  document.getElementById("point").value = 0;
+
+  document.getElementById("carat").value = "22";
+
+  calculate();
+}
+
+calculate();
+
+</script>
+
+</body>
+</html>
